@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "Focus Avatar",
+  "version": "1.0.0",
+  "description": "Gamified Focus Companion with Smart Blocking",
+  "permissions": [
+    "tabs",
+    "storage",
+    "alarms",
+    "notifications",
+    "scripting",
+    "webNavigation"
+  ],
+  "host_permissions": [
+    "*://*.youtube.com/*",
+    "*://*.instagram.com/*",
+    "*://*.twitter.com/*",
+    "*://*.x.com/*",
+    "*://*.tiktok.com/*",
+    "*://*.reddit.com/*",
+    "*://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*/*"],
+      "js": ["avatar.js", "content.js"],
+      "css": ["avatar.css", "smart-block.css"],
+      "run_at": "document_end"
+    }
+  ],
+  "action": {
+    "default_popup": "dashboard.html",
+    "default_title": "Focus Avatar Dashboard"
+  },
+  "icons": {
+    "16": "assets/icons/icon16.png",
+    "48": "assets/icons/icon48.png",
+    "128": "assets/icons/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["blocked.html", "blocked.js", "blocked.css"],
+      "matches": ["*://*/*"]
+    }
+  ]
+}

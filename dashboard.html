@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="dashboard.css">
+    <script src="scripts/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body class="dark-theme">
+    <div class="app-container">
+        <!-- Header / Profile -->
+        <header class="glass-header">
+            <div class="user-profile">
+                <div class="avatar-wrapper" id="avatar-icon">
+                    😊
+                </div>
+                <div class="user-info">
+                    <h2>Level <span id="lvl">1</span></h2>
+                    <div class="xp-bar-container">
+                        <div class="xp-bar" id="xp-bar"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="stats-row">
+                <div class="stat-badge coin-badge">🪙 <span id="coins">0</span></div>
+                <div class="stat-badge flame-badge">🔥 <span id="streak">0</span> Day Streak</div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="tabs">
+            <button class="tab-btn active" data-target="tab-overview">Overview</button>
+            <button class="tab-btn" data-target="tab-calendar">Calendar</button>
+            <button class="tab-btn" data-target="tab-rewards">Rewards</button>
+            <button class="tab-btn" data-target="tab-social">Friends</button>
+        </nav>
+
+        <!-- Content Area -->
+        <main class="content-area">
+            
+            <!-- OVERVIEW TAB -->
+            <div id="tab-overview" class="tab-content active">
+                <div class="card glass-card">
+                    <h3>Focus History</h3>
+                    <div class="chart-container"><canvas id="myChart"></canvas></div>
+                </div>
+                <div class="card glass-card settings-card">
+                    <h3>Settings</h3>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="smartToggle">
+                        <span class="slider"></span>
+                        Smart Blocking
+                    </label>
+                </div>
+            </div>
+
+            <!-- CALENDAR TAB -->
+            <div id="tab-calendar" class="tab-content">
+                <div class="card glass-card">
+                    <h3 id="calendar-month">This Month</h3>
+                    <div class="calendar-grid" id="calendar-grid">
+                        <!-- JS injected days -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- REWARDS TAB -->
+            <div id="tab-rewards" class="tab-content">
+                <div class="card glass-card shop-grid">
+                    <div class="shop-item">
+                        <div class="item-icon">🔓</div>
+                        <h4>Early Unlock</h4>
+                        <p>Bypass penalty once</p>
+                        <button class="buy-btn" data-cost="100" data-id="unlock">100 🪙</button>
+                    </div>
+                    <div class="shop-item">
+                        <div class="item-icon">☕</div>
+                        <h4>Coffee Break</h4>
+                        <p>15 mins free time</p>
+                        <button class="buy-btn" data-cost="50" data-id="coffee">50 🪙</button>
+                    </div>
+                    <div class="shop-item">
+                        <div class="item-icon">👑</div>
+                        <h4>Golden Crown</h4>
+                        <p>Cosmetic item</p>
+                        <button class="buy-btn" data-cost="500" data-id="crown">500 🪙</button>
+                    </div>
+                    <div class="shop-item">
+                        <div class="item-icon">🎨</div>
+                        <h4>Dark Theme</h4>
+                        <p>Avatar Color</p>
+                        <button class="buy-btn" data-cost="300" data-id="theme">300 🪙</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SOCIAL TAB -->
+            <div id="tab-social" class="tab-content">
+                <div class="card glass-card">
+                    <h3>Add Friend</h3>
+                    <div class="add-friend-form">
+                        <input type="text" id="friend-id" placeholder="Enter Friend Name...">
+                        <button id="add-friend-btn">Add</button>
+                    </div>
+                </div>
+                <div class="card glass-card">
+                    <h3>Your Friends</h3>
+                    <ul class="friends-list" id="friends-list">
+                        <!-- JS injected -->
+                    </ul>
+                </div>
+            </div>
+
+        </main>
+    </div>
+    <script src="dashboard.js"></script>
+</body>
+</html>

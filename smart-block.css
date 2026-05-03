@@ -1,0 +1,62 @@
+/* ==================== YOUTUBE ==================== */
+/* Hide Shorts in Home Page Feeds */
+body.smart-block-active ytd-rich-section-renderer:has(.shorts-lockup-view-model),
+body.smart-block-active ytd-reel-shelf-renderer,
+body.smart-block-active ytd-mini-guide-entry-renderer[aria-label="Shorts"],
+body.smart-block-active ytd-guide-entry-renderer:has(a[title="Shorts"]) {
+    display: none !important;
+}
+
+/* Hide YouTube Explore / Trending */
+body.smart-block-active ytd-guide-entry-renderer:has(a[href*="/feed/trending"]),
+body.smart-block-active ytd-guide-entry-renderer:has(a[href*="/feed/explore"]),
+body.smart-block-active ytd-mini-guide-entry-renderer[aria-label="Trending"],
+body.smart-block-active ytd-mini-guide-entry-renderer[aria-label="Explore"] {
+    display: none !important;
+}
+
+
+/* ==================== INSTAGRAM ==================== */
+/* Hide Reels */
+body.smart-block-active a[href*="/reels/"],
+body.smart-block-active a[href^="/reels/"] {
+    display: none !important;
+}
+
+/* Hide Stories */
+body.smart-block-active a[href*="/stories/"],
+body.smart-block-active div[role="menuitem"]:has(text("Stories")),
+body.smart-block-active div[role="presentation"]:has(button[aria-label="Story"]) {
+    display: none !important;
+}
+
+/* Hide Explore */
+body.smart-block-active a[href*="/explore/"] {
+    display: none !important;
+}
+
+
+/* ==================== TWITTER / X ==================== */
+/* Hide Explore and Trending */
+body.smart-block-active a[href="/explore"],
+body.smart-block-active div[aria-label="Timeline: Trending now"],
+body.smart-block-active div[aria-label="Timeline: Explore"] {
+    display: none !important;
+}
+
+
+/* ==================== REDDIT ==================== */
+/* Hide Popular / All / Explore */
+body.smart-block-active a[href="/r/popular/"],
+body.smart-block-active a[href="/r/all/"],
+body.smart-block-active a[href*="/r/popular"],
+body.smart-block-active a[href*="/r/all"] {
+    display: none !important;
+}
+
+
+/* ==================== TIKTOK ==================== */
+/* Hide For You page link */
+body.smart-block-active a[href*="/foryou"] {
+    display: none !important;
+}

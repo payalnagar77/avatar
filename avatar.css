@@ -1,0 +1,130 @@
+#focus-avatar-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 999999;
+}
+
+#focus-avatar {
+    width: 80px;
+    height: 80px;
+    cursor: pointer;
+    transition: all 0.5s ease;
+    animation: bounce 3s ease-in-out infinite;
+}
+
+.avatar-body {
+    transition: fill 0.5s ease;
+}
+
+.eye-left,
+.eye-right {
+    fill: #333;
+    animation: blink 4s infinite;
+}
+
+/* Mood Colors */
+.avatar-happy .avatar-body {
+    fill: #FFD93D;
+}
+
+.avatar-neutral .avatar-body {
+    fill: #BDBDBD;
+}
+
+.avatar-worried .avatar-body {
+    fill: #4FC3F7;
+}
+
+.avatar-angry .avatar-body {
+    fill: #FF5252;
+}
+
+.avatar-angry {
+    animation: shake 0.2s infinite, bounce 3s ease-in-out infinite;
+}
+
+.avatar-sleeping .avatar-body {
+    fill: #455A64;
+}
+
+/* Mouth Shapes */
+.avatar-happy .avatar-mouth {
+    d: path("M 30 65 Q 50 80 70 65");
+}
+
+.avatar-neutral .avatar-mouth {
+    d: path("M 30 65 L 70 65");
+}
+
+.avatar-worried .avatar-mouth {
+    d: path("M 30 70 Q 50 60 70 70");
+}
+
+.avatar-angry .avatar-mouth {
+    d: path("M 30 75 Q 50 65 70 75");
+}
+
+.avatar-sleeping .avatar-mouth {
+    d: path("M 40 65 Q 50 70 60 65");
+}
+
+#focus-avatar-tooltip {
+    position: absolute;
+    bottom: 90px;
+    right: 0;
+    background: #333;
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    white-space: nowrap;
+    display: none;
+}
+
+#focus-avatar:hover #focus-avatar-tooltip {
+    display: block;
+}
+
+@keyframes blink {
+
+    0%,
+    90%,
+    100% {
+        transform: scaleY(1);
+    }
+
+    95% {
+        transform: scaleY(0.1);
+    }
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes shake {
+    0% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-2px);
+    }
+
+    50% {
+        transform: translateX(2px);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}
